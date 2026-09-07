@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-background: #f3eee6;
+  --color-foreground: #1c1612;
+  --color-card: #faf7f2;
+  --color-card-foreground: #1c1612;
+  --color-popover: #faf7f2;
+  --color-popover-foreground: #1c1612;
+  --color-primary: #a33b32;
+  --color-primary-foreground: #fff8f4;
+  --color-secondary: #efe8dc;
+  --color-secondary-foreground: #1c1612;
+  --color-muted: #efe8dc;
+  --color-muted-foreground: #6f645a;
+  --color-accent: #efe8dc;
+  --color-accent-foreground: #1c1612;
+  --color-destructive: #a33b32;
+  --color-destructive-foreground: #fff8f4;
+  --color-border: #e4d9cc;
+  --color-input: #e4d9cc;
+  --color-ring: #a33b32;
+  --color-ok: #3e5f4a;
+  --color-ok-fg: #f3eee6;
+  --color-warn: #9a6b2f;
+  --color-ink: #1c1612;
+  --color-paper: #f3eee6;
+  --color-cream: #faf7f2;
+  --color-berry: #a33b32;
+  --color-pistachio: #3e5f4a;
+  --color-stage: #2a211c;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius: 12px;
+
+  --shadow-card: 0 1px 0 rgba(28, 22, 18, 0.04), 0 12px 32px -16px rgba(28, 22, 18, 0.18);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-stage);
+    color: var(--color-foreground);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-stage);
+    font-family: var(--font-sans);
+    color: var(--color-foreground);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input, textarea, select {
+    font: inherit;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
